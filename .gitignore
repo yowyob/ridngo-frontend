@@ -43,3 +43,5 @@ next-env.d.ts
 
 # personal
 bundle_code.sh
+.env.local
+.env.example

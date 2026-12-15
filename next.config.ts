@@ -7,7 +7,7 @@ const withPWA = withPWAInit({
   aggressiveFrontEndNavCaching: true,
   reloadOnOnline: true,
   // swMinify: true,
-  disable: false,//process.env.NODE_ENV === "development", // Désactivé en dev pour éviter les conflits Turbopack
+  disable: process.env.NODE_ENV === "development", // Désactivé en dev pour éviter les conflits Turbopack
   workboxOptions: {
     disableDevLogs: true,
   },
@@ -16,7 +16,7 @@ const withPWA = withPWAInit({
 const nextConfig: NextConfig = {
   turbopack: {},
   output: 'standalone',
-  allowedDevOrigins: ['192.168.100.15'],
+  allowedDevOrigins: ['192.168.100.15', '127.0.0.1'],
 };
 
 export default withPWA(nextConfig);
