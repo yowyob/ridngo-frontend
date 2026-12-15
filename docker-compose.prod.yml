@@ -13,7 +13,7 @@ services:
     logging: { driver: "json-file", options: { max-size: "50m", max-file: "5" } }
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.ridngo-front.rule=Host(`ridngo.yowyob.com`)"
+      - "traefik.http.routers.ridngo-front.rule=Host(`${DOMAINE:?}`)"
       - "traefik.http.routers.ridngo-front.entrypoints=websecure"
       - "traefik.http.routers.ridngo-front.tls=true"
       - "traefik.http.routers.ridngo-front.tls.certresolver=letsencrypt"

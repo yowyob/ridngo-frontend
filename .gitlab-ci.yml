@@ -1,0 +1,18 @@
+include:
+  - project: 'stsafack/yowyob-deploy-agent'
+    ref: main
+    file: '/ci/modele-service.yml'
+
+variables:
+  SERVICE: ridngo-front
+  DOSSIER_DEV: /home/gi/ridngo-front
+  CONTENEUR: ridngo-frontend
+  SONDE_DEV: https://ridngo-dev.yowyob.com/
+  SERVICE_COMPOSE: ridngo-frontend
+  PUBLICATION: "non"
+  # NEXT_PUBLIC_* sont figees dans l'image au moment du build : les poser dans
+  # le .env du serveur n'aurait aucun effet. Valeurs publiques uniquement.
+  BUILD_ARG_NEXT_PUBLIC_API_BASE_URL: "https://ridngo-dev.yowyob.com/ride-api"
+  BUILD_ARG_NEXT_PUBLIC_VEHICLE_API_BASE_URL: "https://vehicule-service.pynfi.com"
+  BUILD_ARG_NEXT_PUBLIC_OSM_BASE_URL: "https://nominatim.openstreetmap.org"
+  BUILD_ARG_NEXT_PUBLIC_COMPLIANCE_URL: "https://ugate-compliance-callback.vercel.app"
