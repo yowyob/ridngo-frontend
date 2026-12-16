@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { getYowyobTileUrl, mapService } from '@/lib/mapService';
+import { tr } from '@/lib/i18n';
 
 interface MapProps {
   pickup?: { lat: number | string; lon: number | string; name?: string };
@@ -31,6 +32,7 @@ export default function MapView({ pickup, destination, partnerPos, heatmapPoints
     heatmap?: L.LayerGroup;
   }>({});
   const [isMapReady, setIsMapReady] = useState(false);
+  const [tilesUnavailable, setTilesUnavailable] = useState(false);
 
   // 1. Initialisation de la carte avec les tuiles Yowyob Maps
   useEffect(() => {
@@ -40,22 +42,26 @@ export default function MapView({ pickup, destination, partnerPos, heatmapPoints
       center: [3.848, 11.502],
       zoom: 13,
       zoomControl: false,
-      attributionControl: false,
+      attributionControl: true,
     });
 
-    L.tileLayer(getYowyobTileUrl('default'), {
-      maxZoom: 19,
-      crossOrigin: true,
-    }).addTo(map);
+    // Tuiles Yowyob Maps par la passerelle du serveur RidnGo (les identifiants restent côté serveur)
+    let loadedTiles = 0;
+    L.tileLayer(getYowyobTileUrl('default'), { maxZoom: 19, attribution: 'Yowyob Maps' })
+      .on('tileload', () => { loadedTiles += 1; setTilesUnavailable(false); })
+      .on('tileerror', () => { if (loadedTiles === 0) setTilesUnavailable(true); })
+      .addTo(map);
+    map.attributionControl.setPrefix(false);
 
     mapRef.current = map;
-    setIsMapReady(true);
+    const readyTimer = setTimeout(() => setIsMapReady(true), 0);
 
     const timer = setTimeout(() => {
       map.invalidateSize();
     }, 300);
 
     return () => {
+      clearTimeout(readyTimer);
       clearTimeout(timer);
       setIsMapReady(false);
       map.off();
@@ -141,7 +147,7 @@ export default function MapView({ pickup, destination, partnerPos, heatmapPoints
       layersRef.current.pickup = L.marker([pLat, pLon], {
         icon: createPinIcon('#2563eb', 'A'),
       })
-        .bindPopup(pickup?.name || 'Départ')
+        .bindPopup(pickup?.name || tr("Départ"))
         .addTo(map);
     }
 
@@ -149,7 +155,7 @@ export default function MapView({ pickup, destination, partnerPos, heatmapPoints
       layersRef.current.destination = L.marker([dLat, dLon], {
         icon: createPinIcon('#10b981', 'B'),
       })
-        .bindPopup(destination?.name || 'Arrivée')
+        .bindPopup(destination?.name || tr("Arrivée"))
         .addTo(map);
     }
 
@@ -217,7 +223,7 @@ export default function MapView({ pickup, destination, partnerPos, heatmapPoints
       layersRef.current.partner = L.marker([lat, lon], {
         icon: createPinIcon('#f59e0b', '🚗'),
       })
-        .bindPopup('Position actuelle')
+        .bindPopup(tr("Position actuelle"))
         .addTo(map);
     }
 
@@ -234,6 +240,11 @@ export default function MapView({ pickup, destination, partnerPos, heatmapPoints
         className="h-full w-full rounded-2xl"
         style={{ minHeight: '300px', background: '#e5e7eb' }}
       />
+      {tilesUnavailable && (
+        <div role="status" className="absolute left-1/2 top-4 z-[500] -translate-x-1/2 rounded-full bg-bleu-nuit/90 px-4 py-2 text-xs font-bold text-white shadow-lg">
+          {tr("Carte Yowyob indisponible pour le moment.")}
+        </div>
+      )}
       <style jsx global>{`
         .leaflet-container {
           width: 100% !important;

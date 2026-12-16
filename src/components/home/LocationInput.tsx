@@ -102,7 +102,7 @@ export const LocationInput = ({
 
   return (
     <div className="relative w-full group" ref={wrapperRef}>
-      <div className="absolute left-4 top-1/2 -translate-y-1/2 text-primary z-10">
+      <div className="absolute left-4 top-1/2 -translate-y-1/2 text-orange-btn z-10">
         {isLoading || isLocating ? <Loader2 className="animate-spin" size={20} /> : icon}
       </div>
 
@@ -115,7 +115,7 @@ export const LocationInput = ({
         }}
         onFocus={onFocus}
         placeholder={placeholder}
-        className="w-full bg-foreground/5 border border-transparent rounded-2xl py-4 pl-12 pr-12 outline-none focus:ring-2 focus:ring-primary text-foreground font-bold transition-all placeholder:opacity-30"
+        className="w-full bg-foreground/5 border border-transparent rounded-2xl py-4 pl-12 pr-12 outline-none focus:ring-2 focus:ring-orange-btn text-foreground font-bold transition-all placeholder:opacity-30"
       />
 
       {showGPS && (
@@ -123,10 +123,10 @@ export const LocationInput = ({
           type="button"
           onClick={handleGPSClick}
           disabled={isLocating}
-          className={`absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-xl transition-all ${isLocating ? 'text-primary' : 'text-foreground/20 hover:text-primary hover:bg-primary/10'}`}
+          className={`absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-xl transition-all ${isLocating ? 'text-orange-btn' : 'text-foreground/20 hover:text-orange-btn hover:bg-orange-btn/10'}`}
           title={tr("Utiliser ma position actuelle")}
         >
-          <Navigation size={18} className={isLocating ? 'fill-primary' : ''} />
+          <Navigation size={18} className={isLocating ? 'fill-orange-btn' : ''} />
         </button>
       )}
 
@@ -144,9 +144,9 @@ export const LocationInput = ({
                   key={index}
                   type="button"
                   onMouseDown={() => handleSelect(item)}
-                  className="w-full text-left p-4 hover:bg-primary/5 border-b border-foreground/5 last:border-0 flex items-start gap-3 transition-colors group"
+                  className="w-full text-left p-4 hover:bg-orange-btn/5 border-b border-foreground/5 last:border-0 flex items-start gap-3 transition-colors group"
                 >
-                  <MapPin size={16} className="text-foreground/20 mt-0.5 group-hover:text-primary shrink-0" />
+                  <MapPin size={16} className="text-foreground/20 mt-0.5 group-hover:text-orange-btn shrink-0" />
                   <div className="flex flex-col">
                     <span className="text-xs font-bold text-foreground/80 leading-tight">
                       {item.label}
